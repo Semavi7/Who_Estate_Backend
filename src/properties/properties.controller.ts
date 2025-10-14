@@ -19,7 +19,7 @@ export class PropertiesController {
 
   @Post()
   @Roles(Role.Admin, Role.Member)
-  @UseInterceptors(FilesInterceptor('images', 20))
+  @UseInterceptors(FilesInterceptor('images', 60))
   async create(@Body() createDto: CreatePropertyDto, @UploadedFiles() files: Array<Express.Multer.File>) {
     const imageUrls = await Promise.all(
       files.map(file => this.fileUploadService.uplaodFile(file, true))
