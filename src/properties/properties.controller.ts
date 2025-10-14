@@ -100,7 +100,7 @@ export class PropertiesController {
 
   @Put(':id')
   @Roles(Role.Admin, Role.Member)
-  @UseInterceptors(FilesInterceptor('newImages', 20))
+  @UseInterceptors(FilesInterceptor('newImages', 60))
   update(@Param('id') id: string, @Body() updateDto: UpdatePropertyDto, @UploadedFiles() newfiles?: Array<Express.Multer.File>) {
     return this.propertiesService.update(id, updateDto, newfiles);
   }

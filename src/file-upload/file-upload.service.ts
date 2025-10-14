@@ -36,44 +36,50 @@ export class FileUploadService {
             let imageBuffer = file.buffer
 
             if (addWatermark) {
-                const image = sharp(file.buffer)
-                const metadata = await image.metadata()
-                const { width, height } = metadata
+                try {
+                    const image = sharp(file.buffer)
+                    const metadata = await image.metadata()
+                    const { width, height } = metadata
 
-                if (!width || !height) {
-                    throw new Error('Resim boyutları alınamadı.')
+                    if (!width || !height) {
+                        throw new Error('Resim boyutları alınamadı.')
+                    }
+
+                    const watermarkText = "DERYA EMLAK WHO ESTATE"
+
+                    const fontSize = Math.floor(Math.sqrt(width * width + height * height) / 15)
+                    const angle = Math.atan2(height, width) * 180 / Math.PI
+
+                    const svgWatermark = `
+                    <svg width="${width}" height="${height}">
+                        <style>
+                            .title { 
+                            fill: rgba(255, 255, 255, 0.2); 
+                            font-size: ${fontSize / 2}px; 
+                            font-family: Arial, sans-serif;
+                            font-weight: bold;
+                            }
+                        </style>
+                        <text 
+                            x="50%" 
+                            y="50%" 
+                            dominant-baseline="middle" 
+                            text-anchor="middle" 
+                            transform="rotate(-${angle} ${width / 2} ${height / 2})" 
+                            class="title">
+                            ${watermarkText}
+                        </text>
+                    </svg>
+                    `
+                    this.logger.log('SVG filigran oluşturuldu, resme ekleniyor...')
+                    const watermarkBuffer = Buffer.from(svgWatermark)
+
+                    imageBuffer = await image.composite([{ input: watermarkBuffer, tile: false, }]).toBuffer()
+                    this.logger.log('Filigran başarıyla eklendi.')
+                } catch (watermarkError) {
+                    this.logger.error('!!! Filigran eklenirken bir hata oluştu, orijinal resim yüklenecek.', watermarkError.stack)
                 }
 
-                const watermarkText = "DERYA EMLAK WHO ESTATE"
-
-                const fontSize = Math.floor(Math.sqrt(width * width + height * height) / 15)
-                const angle = Math.atan2(height, width) * 180 / Math.PI
-
-                const svgWatermark = `
-            <svg width="${width}" height="${height}">
-              <style>
-                .title { 
-                  fill: rgba(255, 255, 255, 0.2); 
-                  font-size: ${fontSize / 2}px; 
-                  font-family: Arial, sans-serif;
-                  font-weight: bold;
-                }
-              </style>
-              <text 
-                x="50%" 
-                y="50%" 
-                dominant-baseline="middle" 
-                text-anchor="middle" 
-                transform="rotate(-${angle} ${width / 2} ${height / 2})" 
-                class="title">
-                ${watermarkText}
-              </text>
-            </svg>
-            `
-
-                const watermarkBuffer = Buffer.from(svgWatermark)
-
-                imageBuffer = await image.composite([{ input: watermarkBuffer, tile: false,}]).toBuffer()
             }
 
             return new Promise((resolve, reject) => {
