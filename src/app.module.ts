@@ -17,9 +17,15 @@ import { MailerModule } from './mailer/mailer.module';
 import { ResetToken } from './auth/entities/reset-token.entity';
 import { ClientIntakeModule } from './client-intake/client-intake.module';
 import { ClientIntake } from './client-intake/entities/client-intake.entity';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 
 @Module({
   imports: [
+    ThrottlerModule.forRoot([{
+      ttl: 60000, 
+      limit: 10,  
+    }]),
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
       imports:[ConfigModule],

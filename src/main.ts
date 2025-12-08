@@ -11,6 +11,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 async function bootstrap() {
   console.log('Application bootstrap started...');
   const app = await NestFactory.create(AppModule)
+  app.getHttpAdapter().getInstance().set('trust proxy', 1)
   const config = new DocumentBuilder()
     .setTitle('My API')
     .setDescription('API description for my project')
