@@ -8,6 +8,7 @@ import { Repository } from 'typeorm';
 import { Role } from 'src/auth/enums/role.enum';
 import { FileUploadService } from 'src/file-upload/file-upload.service';
 import { ObjectId } from 'mongodb';
+import { ConfigService } from '@nestjs/config';
 
 
 @Injectable()
@@ -15,25 +16,24 @@ export class UserService implements OnModuleInit {
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
-    private readonly fileUploadService: FileUploadService
+    private readonly fileUploadService: FileUploadService,
+    private readonly configService: ConfigService,
   ) { }
 
   async onModuleInit() {
-    const adminEmail = 'refiyederyaakgun@gmail.com';
-    const adminExists = await this.findOneByEmail(adminEmail);
+    const email = this.configService.get<string>('ADMIN_EMAIL')
+    const password = this.configService.get<string>('ADMIN_PASSWORD')
+    if (!email || !password) return
+    if (await this.findOneByEmail(email)) return
 
-    if (!adminExists) {
-      const hashedPassword = await bcrypt.hash('337044', 10);
-      const adminUser = this.userRepository.create({
-        email: adminEmail,
-        password: hashedPassword,
-        name: 'Refiye Derya',
-        surname: 'Gürses',
-        phonenumber: 5368100880,
-        roles: Role.Admin,
-      })
-      await this.userRepository.save(adminUser)
-    }
+    await this.userRepository.save(this.userRepository.create({
+      email,
+      password: await bcrypt.hash(password, 10),
+      name: 'Refiye Derya',
+      surname: 'Gürses',
+      phonenumber: 5368100880,
+      roles: Role.Admin,
+    }))
   }
 
   async create(createUserDto: CreateUserDto): Promise<User> {

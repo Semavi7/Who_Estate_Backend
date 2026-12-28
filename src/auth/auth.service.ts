@@ -10,6 +10,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ResetToken } from './entities/reset-token.entity';
 import { MailService } from 'src/mailer/mailer.service';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AuthService {
@@ -17,7 +18,8 @@ export class AuthService {
     private userService: UserService,
     private jwtService: JwtService,
     @InjectRepository(ResetToken) private resetTokenRepo: Repository<ResetToken>,
-    private mailService: MailService
+    private mailService: MailService,
+    private configService: ConfigService,
   ) { }
 
   async validateUser(email: string, pass: string): Promise<any> {
@@ -67,7 +69,8 @@ export class AuthService {
     })
     await this.resetTokenRepo.save(resetToken)
 
-    const resetUrl = `http://localhost:3000/reset-password?token=${plainToken}`
+    const clientUrl = this.configService.getOrThrow<string>('CLIENT_URL')
+    const resetUrl = `${clientUrl}/reset-password?token=${plainToken}`
     await this.mailService.sendResetPasswordMail(user.email, resetUrl)
 
     return { message: genericMessage}
