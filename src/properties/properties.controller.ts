@@ -1,11 +1,27 @@
-import { Controller, Get, Post, Body, Param, Delete, UploadedFiles, UseInterceptors, Query, ParseFloatPipe, Put, Patch } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  UploadedFiles,
+  UseInterceptors,
+  Query,
+  ParseFloatPipe,
+  Put,
+  Patch,
+} from '@nestjs/common';
 import { PropertiesService } from './properties.service';
 import { CreatePropertyDto } from './dto/create-property.dto';
 import { UpdatePropertyDto } from './dto/update-property.dto';
 import { FileUploadService } from 'src/file-upload/file-upload.service';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { categoryStructure } from './config/category-structure.config';
-import { getCities, getDistrictsAndNeighbourhoodsByCityCode } from 'turkey-neighbourhoods';
+import {
+  getCities,
+  getDistrictsAndNeighbourhoodsByCityCode,
+} from 'turkey-neighbourhoods';
 import { Public } from 'src/auth/decorators/public.decorator';
 import { Roles } from 'src/auth/decorators/roles.decorator';
 import { Role } from 'src/auth/enums/role.enum';
@@ -14,16 +30,19 @@ import { Role } from 'src/auth/enums/role.enum';
 export class PropertiesController {
   constructor(
     private readonly propertiesService: PropertiesService,
-    private readonly fileUploadService: FileUploadService
-  ) { }
+    private readonly fileUploadService: FileUploadService,
+  ) {}
 
   @Post()
   @Roles(Role.Admin, Role.Member)
   @UseInterceptors(FilesInterceptor('images', 60))
-  async create(@Body() createDto: CreatePropertyDto, @UploadedFiles() files: Array<Express.Multer.File>) {
+  async create(
+    @Body() createDto: CreatePropertyDto,
+    @UploadedFiles() files: Array<Express.Multer.File>,
+  ) {
     const imageUrls = await Promise.all(
-      files.map(file => this.fileUploadService.uplaodFile(file, true))
-    )
+      files.map((file) => this.fileUploadService.uplaodFile(file, true)),
+    );
     return this.propertiesService.create(createDto, imageUrls);
   }
 
@@ -36,26 +55,26 @@ export class PropertiesController {
   @Public()
   @Get('count')
   async getCount(): Promise<{ total: number }> {
-    const total = await this.propertiesService.countAll()
-    return { total }
+    const total = await this.propertiesService.countAll();
+    return { total };
   }
 
   @Public()
   @Get('yearlistings')
-  getCurrentYearListingStats(){
-    return this.propertiesService.getCurrentYearListingStats()
+  getCurrentYearListingStats() {
+    return this.propertiesService.getCurrentYearListingStats();
   }
 
   @Public()
   @Get('query')
   findAllCategory(@Query() queryParams: any) {
-    return this.propertiesService.query(queryParams)
+    return this.propertiesService.query(queryParams);
   }
 
   @Public()
   @Get('categories')
   getCategoryStructure() {
-    return categoryStructure
+    return categoryStructure;
   }
 
   @Public()
@@ -63,33 +82,33 @@ export class PropertiesController {
   findNearBy(
     @Query('lon', ParseFloatPipe) lon: number,
     @Query('lat', ParseFloatPipe) lat: number,
-    @Query('distance', ParseFloatPipe) distance: number
+    @Query('distance', ParseFloatPipe) distance: number,
   ) {
-    return this.propertiesService.findNear(lon, lat, distance)
+    return this.propertiesService.findNear(lon, lat, distance);
   }
 
   @Public()
   @Get('adress')
   getCities() {
-    return getCities()
+    return getCities();
   }
 
   @Public()
   @Get('lastsix')
   findLastSix() {
-    return this.propertiesService.findLastSix()
+    return this.propertiesService.findLastSix();
   }
 
   @Public()
   @Get('piechart')
   getSubtypeAndTypePercentages() {
-    return this.propertiesService.getSubtypeAndTypePercentages()
+    return this.propertiesService.getSubtypeAndTypePercentages();
   }
 
   @Public()
   @Get('adress/:id')
   getDistrictsAndNeighbourhoodsByCityCode(@Param('id') id: string) {
-    return getDistrictsAndNeighbourhoodsByCityCode(id)
+    return getDistrictsAndNeighbourhoodsByCityCode(id);
   }
 
   @Public()
@@ -101,7 +120,11 @@ export class PropertiesController {
   @Put(':id')
   @Roles(Role.Admin, Role.Member)
   @UseInterceptors(FilesInterceptor('newImages', 60))
-  update(@Param('id') id: string, @Body() updateDto: UpdatePropertyDto, @UploadedFiles() newfiles?: Array<Express.Multer.File>) {
+  update(
+    @Param('id') id: string,
+    @Body() updateDto: UpdatePropertyDto,
+    @UploadedFiles() newfiles?: Array<Express.Multer.File>,
+  ) {
     return this.propertiesService.update(id, updateDto, newfiles);
   }
 
@@ -114,7 +137,6 @@ export class PropertiesController {
   @Patch(':id')
   @Roles(Role.Admin)
   updateUserId(@Param('id') id: string, @Body('userId') userId: string) {
-    return this.propertiesService.updateUserId(id, userId)
+    return this.propertiesService.updateUserId(id, userId);
   }
-
 }

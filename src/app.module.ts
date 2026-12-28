@@ -22,20 +22,30 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 
 @Module({
   imports: [
-    ThrottlerModule.forRoot([{
-      ttl: 60000, 
-      limit: 10,  
-    }]),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 10,
+      },
+    ]),
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
-      imports:[ConfigModule],
-      useFactory: (configservice:ConfigService) => ({
+      imports: [ConfigModule],
+      useFactory: (configservice: ConfigService) => ({
         type: 'mongodb',
-        entities:[FeatureOption, Property, Message, TrackView, User, ResetToken, ClientIntake],
-        synchronize:true,
-        url: configservice.get<string>('MONGO_URL')
+        entities: [
+          FeatureOption,
+          Property,
+          Message,
+          TrackView,
+          User,
+          ResetToken,
+          ClientIntake,
+        ],
+        synchronize: true,
+        url: configservice.get<string>('MONGO_URL'),
       }),
-      inject:[ConfigService]
+      inject: [ConfigService],
     }),
     FeatureOptionsModule,
     FileUploadModule,
@@ -45,7 +55,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
     UserModule,
     AuthModule,
     MailerModule,
-    ClientIntakeModule
-  ]
+    ClientIntakeModule,
+  ],
 })
-export class AppModule { }
+export class AppModule {}

@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Param, Delete, Put } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Put,
+} from '@nestjs/common';
 import { FeatureOptionsService } from './feature-options.service';
 import { CreateFeatureOptionDto } from './dto/create-feature-option.dto';
 import { UpdateFeatureOptionDto } from './dto/update-feature-option.dto';
@@ -8,7 +16,7 @@ import { Public } from 'src/auth/decorators/public.decorator';
 
 @Controller('feature-options')
 export class FeatureOptionsController {
-  constructor(private readonly featureOptionsService: FeatureOptionsService) { }
+  constructor(private readonly featureOptionsService: FeatureOptionsService) {}
 
   @Post()
   @Roles(Role.Admin, Role.Member)
@@ -36,7 +44,10 @@ export class FeatureOptionsController {
 
   @Put(':id')
   @Roles(Role.Admin, Role.Member)
-  update(@Param('id') id: string, @Body() updateFeatureOptionDto: UpdateFeatureOptionDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateFeatureOptionDto: UpdateFeatureOptionDto,
+  ) {
     return this.featureOptionsService.update(id, updateFeatureOptionDto);
   }
 

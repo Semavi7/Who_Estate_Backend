@@ -9,6 +9,6 @@ import { FileUploadModule } from 'src/file-upload/file-upload.module';
   imports: [TypeOrmModule.forFeature([User]), FileUploadModule],
   controllers: [UserController],
   providers: [UserService],
-  exports: [UserService]
+  exports: [UserService],
 })
 export class UserModule {}

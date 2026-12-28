@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { TrackViewService } from './track-view.service';
 import { Public } from 'src/auth/decorators/public.decorator';
 
@@ -15,14 +23,12 @@ export class TrackViewController {
   @Get()
   @Public()
   getCurrentYearStats() {
-    return this.trackViewService.getCurrentYearStats()
+    return this.trackViewService.getCurrentYearStats();
   }
 
   @Get('month')
   @Public()
   getCurrentMonthTotalViews() {
-    return this.trackViewService.getCurrentMonthTotalViews()
+    return this.trackViewService.getCurrentMonthTotalViews();
   }
-
-  
 }

@@ -4,14 +4,14 @@ import { IsEmail, IsString, MinLength } from 'class-validator';
 export class LoginRequestDto {
   @ApiProperty({
     description: 'Kullanıcı e-posta adresi',
-    example: 'test@example.com', 
+    example: 'test@example.com',
   })
   @IsEmail()
   email: string;
 
   @ApiProperty({
     description: 'Kullanıcı şifresi',
-    example: 'password123', 
+    example: 'password123',
     minLength: 6,
   })
   @IsString()

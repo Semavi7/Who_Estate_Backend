@@ -4,18 +4,20 @@ import { Entity, Column, Index, ObjectIdColumn } from 'typeorm';
 
 @Entity()
 export class ResetToken {
-    @ObjectIdColumn() @Transform(({ value }) => value.toString(), { toPlainOnly: true }) _id: ObjectId
+  @ObjectIdColumn()
+  @Transform(({ value }) => value.toString(), { toPlainOnly: true })
+  _id: ObjectId;
 
-    @Index({ unique: true })
-    @Column()
-    tokenHash: string;
+  @Index({ unique: true })
+  @Column()
+  tokenHash: string;
 
-    @Column()
-    userId: string;
+  @Column()
+  userId: string;
 
-    @Column()
-    expires: Date;
+  @Column()
+  expires: Date;
 
-    @Column({ nullable: true })
-    usedAt?: Date;
+  @Column({ nullable: true })
+  usedAt?: Date;
 }

@@ -7,11 +7,7 @@ import { FileUploadModule } from 'src/file-upload/file-upload.module';
 import { UserModule } from 'src/user/user.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Property]),
-    FileUploadModule,
-    UserModule
-  ],
+  imports: [TypeOrmModule.forFeature([Property]), FileUploadModule, UserModule],
   controllers: [PropertiesController],
   providers: [PropertiesService],
 })

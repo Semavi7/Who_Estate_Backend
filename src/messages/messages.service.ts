@@ -9,45 +9,45 @@ import { ObjectId } from 'mongodb';
 export class MessagesService {
   constructor(
     @InjectRepository(Message)
-    private readonly messagesRepository: Repository<Message>
-  ) { }
+    private readonly messagesRepository: Repository<Message>,
+  ) {}
 
   async create(createDto: CreateMessageDto): Promise<Message> {
-    try {
-      const newMessage = this.messagesRepository.create(createDto)
-      return await this.messagesRepository.save(newMessage)
-    } catch (error) {
-      throw error
-    }
+    const newMessage = this.messagesRepository.create(createDto);
+    return await this.messagesRepository.save(newMessage);
   }
 
   async findAll(): Promise<Message[]> {
-    const allMesssages = await this.messagesRepository.find()
-    return allMesssages
+    const allMesssages = await this.messagesRepository.find();
+    return allMesssages;
   }
 
   async findOne(id: string): Promise<Message> {
-    const findMessage = await this.messagesRepository.findOneBy({ _id: new ObjectId(id) })
-    if(!findMessage){
-      throw new NotFoundException('Mesaj Bulunamadı')
+    const findMessage = await this.messagesRepository.findOneBy({
+      _id: new ObjectId(id),
+    });
+    if (!findMessage) {
+      throw new NotFoundException('Mesaj Bulunamadı');
     }
-    return findMessage
+    return findMessage;
   }
 
   async remove(id: string): Promise<{ message: string }> {
-    const result = await this.messagesRepository.delete(new ObjectId(id))
+    const result = await this.messagesRepository.delete(new ObjectId(id));
     if (result.affected === 0) {
-      throw new NotFoundException('Mesaj Bulunamadı.')
+      throw new NotFoundException('Mesaj Bulunamadı.');
     }
-    return { message: 'Mesaj başarı ile silindi' }
+    return { message: 'Mesaj başarı ile silindi' };
   }
 
   async patchIsRead(id: string): Promise<Message> {
-    const findMessage = await this.messagesRepository.findOneBy({ _id: new ObjectId(id) })
-    if(!findMessage){
-      throw new NotFoundException('Mesaj Bulunamadı')
+    const findMessage = await this.messagesRepository.findOneBy({
+      _id: new ObjectId(id),
+    });
+    if (!findMessage) {
+      throw new NotFoundException('Mesaj Bulunamadı');
     }
-    findMessage.isread = true
-    return this.messagesRepository.save(findMessage)
+    findMessage.isread = true;
+    return this.messagesRepository.save(findMessage);
   }
 }

@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { ClientIntakeService } from './client-intake.service';
 import { CreateClientIntakeDto } from './dto/create-client-intake.dto';
 import { UpdateClientIntakeDto } from './dto/update-client-intake.dto';
@@ -29,7 +37,10 @@ export class ClientIntakeController {
 
   @Patch(':id')
   @Roles(Role.Admin, Role.Member)
-  update(@Param('id') id: string, @Body() updateClientIntakeDto: UpdateClientIntakeDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateClientIntakeDto: UpdateClientIntakeDto,
+  ) {
     return this.clientIntakeService.update(id, updateClientIntakeDto);
   }
 

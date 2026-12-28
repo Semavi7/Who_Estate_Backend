@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { MessagesService } from './messages.service';
 import { CreateMessageDto } from './dto/create-message.dto';
 import { Public } from 'src/auth/decorators/public.decorator';
@@ -36,6 +44,6 @@ export class MessagesController {
   @Patch(':id')
   @Roles(Role.Admin, Role.Member)
   patchIsRead(@Param('id') id: string) {
-    return this.messagesService.patchIsRead(id)
+    return this.messagesService.patchIsRead(id);
   }
 }
